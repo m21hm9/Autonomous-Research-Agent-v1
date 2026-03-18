@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+
+# Virtualenv
+*.venv/
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+
+# Byte-compiled / cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+
+# Node / frontend cache (in case you add tooling later)
+node_modules/
+dist/
+build/
+
+# Supabase / misc local data
+.supabase/
+

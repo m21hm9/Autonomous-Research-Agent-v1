@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agentic Paper Reader</title>
+    <link rel="stylesheet" href="/frontend/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Agentic Paper Reader</h1>
+        <p class="sub">Search arXiv + OpenAlex + Crossref + Tavily, rank, and analyze selected papers.</p>
+      </header>
+
+      <section class="card">
+        <label>
+          Research query
+          <input id="query" placeholder="e.g., efficient attention for long-context transformers" />
+        </label>
+        <div class="row">
+          <button id="searchBtn">Search</button>
+          <span id="status" class="status"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Results</h2>
+        <div id="results"></div>
+      </section>
+
+      <section class="card hidden" id="selectionCard">
+        <h2>Selected paper identifiers / URLs</h2>
+        <textarea id="selectedIds" rows="4" placeholder="Paste paper UUIDs, DOIs, arXiv IDs, or URLs here, one per line"></textarea>
+        <div class="row">
+          <button id="analyzeBtn">Analyze selected</button>
+        </div>
+        <div id="analysis" class="analysis-root"></div>
+      </section>
+    </div>
+
+    <script src="/frontend/app.js"></script>
+  </body>
+</html>
+

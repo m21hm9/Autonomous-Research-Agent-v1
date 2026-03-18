@@ -1,0 +1,119 @@
+```mermaid
+graph TB
+    subgraph "Memory Layer"
+        M1[(Short-Term Memory<br/>Session Context)]
+        M2[(Long-Term Memory<br/>User Profile)]
+        M3[(Domain Knowledge<br/>Paper Database)]
+        M4[(Preference Memory<br/>Selection Patterns)]
+        M5[(Interaction Memory<br/>Feedback History)]
+    end
+
+    subgraph "Phase 1: Search & Discovery"
+        A[User Research Query] --> B[Query Understanding Agent]
+        B <--> M1
+        B <--> M2
+        B --> C[Generate Search Prompts]
+        C --> D[Multi-Source Search Agent]
+        D --> E[Paper Ranking & Scoring]
+        
+        E --> F[Personalized Filtering<br/>Based on Memory]
+        F <--> M2
+        F <--> M4
+        F <--> M3
+        
+        F --> G[Reflection Agent]
+        G <--> M5
+        G -->|Refine| C
+        G -->|Finalize| H[Display Curated Papers]
+    end
+
+    subgraph "Phase 2: User Selection with Memory"
+        H --> I{User Reviews Results}
+        I -->|Select Papers| J[Record Selection<br/>Update Memory]
+        I -->|Reject/Modify| K[Capture Rejection Reasons<br/>Update Preferences]
+        
+        J --> L[Update Memory:<br/>- Selected paper patterns<br/>- Topic preferences<br/>- Author preferences<br/>- Venue preferences]
+        K --> L
+        
+        L --> M2
+        L --> M4
+        L --> M5
+        
+        J --> N[Papers Selected Queue]
+        K -->|Refine Search| C
+    end
+
+    subgraph "Phase 3: Memory-Enhanced Analysis"
+        N --> O[Stanford PhD Agent]
+        O <--> M1
+        O <--> M3
+        
+        O --> P[Contextual Paper Analysis]
+        P <--> M2
+        
+        P --> Q[Generate Initial Insights]
+        Q --> R[Compare with Past Papers]
+        R <--> M3
+        R <--> M5
+        
+        R --> S[Identify Novel Insights<br/>vs. Known Information]
+    end
+
+    subgraph "Phase 4: Citation-Insight Correlation with Memory"
+        S --> T[Citation Network Analysis]
+        T --> U[Citation Pattern Extraction]
+        
+        U --> V[Memory-Enhanced Pattern Matching]
+        V <--> M3
+        V <--> M5
+        
+        V --> W[Correlation Engine]
+        W --> X[Generate Insight-Citation Map]
+        
+        X --> Y[Compare with Historical Patterns]
+        Y <--> M3
+        Y <--> M5
+    end
+
+    subgraph "Phase 5: Personalized Insight Generation"
+        Y --> Z[Generate Research Summary]
+        Z --> AA[Personalize Insights Based on:<br/>- User expertise level<br/>- Past interests<br/>- Previous feedback<br/>- Research goals]
+        
+        AA <--> M2
+        AA <--> M4
+        AA <--> M5
+        
+        AA --> AB[Create Structured Report<br/>with Memory Tags]
+        AB --> AC[Generate Recommendations<br/>- Related papers<br/>- Future directions<br/>- Potential collaborations]
+        
+        AC <--> M3
+        AC <--> M4
+    end
+
+    subgraph "Phase 6: Delivery & Memory Update"
+        AB --> AD[Deliver to User]
+        AC --> AD
+        
+        AD --> AE[User Interaction:<br/>- Rate insights<br/>- Ask questions<br/>- Mark for reference<br/>- Request similar<br/>- Save to library]
+        
+        AE --> AF[Update All Memory Layers]
+        
+        AF --> M1
+        AF --> M2
+        AF --> M4
+        AF --> M5
+        
+        AF --> AG[Strengthen/Weaken<br/>Preference Weights]
+        
+        AE -->|New Query| A
+        AE -->|Related Request| C
+    end
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style O fill:#bbf,stroke:#333,stroke-width:2px
+    style AB fill:#bfb,stroke:#333,stroke-width:4px
+    style AD fill:#fbb,stroke:#333,stroke-width:2px
+    style M1 fill:#ff9,stroke:#333,stroke-width:2px
+    style M2 fill:#ff9,stroke:#333,stroke-width:2px
+    style M3 fill:#ff9,stroke:#333,stroke-width:2px
+```
